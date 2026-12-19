@@ -46,6 +46,96 @@
 
             #endregion
 
+            #region Question 8
+            // 8 - Main() Checklist (a - i)
+
+            // a. Create one StandardShipment.
+            StandardShipment standardShipment = new StandardShipment(
+                "SH001",
+                "Laptop",
+                3,
+                80,
+                "Cairo",
+                "Tahrir Street",
+                15);
+
+            // b. Create one ExpressShipment.
+            ExpressShipment expressShipment = new ExpressShipment(
+                "SH002",
+                "Mobile Phone",
+                2,
+                60,
+                "Mansoura",
+                "Hay El-Gamaa Street",
+                50,
+                30);
+
+            // c. Create one InternationalShipment.
+            InternationalShipment internationalShipment = new InternationalShipment(
+                "SH003",
+                "Tv",
+                8,
+                120,
+                "Alexandria",
+                "Corniche Street",
+                22,
+                "saudia",
+                100);
+
+            // d. Add all shipments to the DeliveryCenter.
+            Driver driver = new Driver(1, "TAlaat gad", "01012345678");
+            DeliveryCenter center = new DeliveryCenter("Cairo Main Center");
+            center.Driver = driver;
+
+            center.AddShipment(standardShipment);
+            center.AddShipment(expressShipment);
+            center.AddShipment(internationalShipment);
+
+            // e. Print all shipment details.
+            center.PrintAllShipments();
+            Console.WriteLine();
+
+            // f. Print the tracking status of every shipment.
+            center.PrintTrackingStatuses();
+            Console.WriteLine();
+
+            // g. Print the insurance cost of every shipment 
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Insurance");
+            Console.WriteLine("==========================================");
+            Console.WriteLine();
+            DeliveryReport.PrintInsurance(standardShipment);
+            DeliveryReport.PrintInsurance(expressShipment);
+            DeliveryReport.PrintInsurance(internationalShipment);
+            Console.WriteLine();
+
+            // h. Store the shipment objects in an ITrackable[] array and print their tracking statuses.
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Tracking Status (Using ITrackable[])");
+            Console.WriteLine("==========================================");
+            Console.WriteLine();
+            ITrackable[] trackables = { standardShipment, expressShipment, internationalShipment };
+            foreach (ITrackable item in trackables)
+            {
+                DeliveryReport.PrintShipment(item);
+            }
+            Console.WriteLine();
+
+            // i. Store the shipment objects in an IInsurable[] array and print their insurance values.
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Insurance (Using IInsurable[])");
+            Console.WriteLine("==========================================");
+            Console.WriteLine();
+            IInsurable[] insurables = { standardShipment, expressShipment, internationalShipment };
+            foreach (IInsurable item in insurables)
+            {
+                DeliveryReport.PrintInsurance(item);
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
+            #endregion
         }
     }
 }
